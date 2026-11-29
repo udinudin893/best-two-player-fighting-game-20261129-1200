@@ -165,14 +165,16 @@ node cli/makefun.mjs submit --competition best-two-player-fighting-game-20261129
 node cli/makefun.mjs status --submission <SUBMISSION_ID>
 ```
 
-## Submission record (to be filled by parent after submit)
+## Submission record (filled by parent after submit)
 
-- Submission ID: _PENDING_
-- Claim code: _PENDING_ (private — entrant only)
-- Commit: `b2ea3e6975ce9cdcc25641fe49a79e3aaf6c8ddb`
+- Submission ID: `01a22749-e626-73b5-9859-a5414530b7c7`
+- Claim code: `AF-V9AKZ-YMDDM-K1CKP-WSXNX` (private — entrant only)
+- Submitted: 29 Nov 2026 19:31 WIB (12:31:24Z), receipt server_time 2026-11-29T12:31:24.169Z
+- Commit submitted: `df0c97e7df56c8a1f089c0ec49b78e046a694036` (HEAD; = builder's `b2ea3e6` + parent commit adding `.makefun/owner.json` — the claim file the kit check's repo_owner item asked for; game code unchanged)
 - Repo URL: https://github.com/udinudin893/best-two-player-fighting-game-20261129-1200
-- Dev rating / ranking snapshot: _PENDING_ (blind rounds — no live
-  rating; round-1 board readable after the 01:00 WIB 30 Nov cutoff via
-  `node cli/makefun.mjs rounds best-two-player-fighting-game-20261129-1200`)
+- Bundle: `~/.makefun/best-two-player-fighting-game-20261129-1200-bundle.tar.gz`, 269,466 bytes, sha256 `dfc3ba4ee34ad710f436569aa43c2b3e3c39c73e32bb0042d0b132bae8feb4c0`
+- Prompt-origin: **scheduled** (bundle first tried `handed-off` per the task body, but the chain ends at the watch-run root agent started by the scheduler — no person-typed session in the ancestry — so bundle refused the run record; per bundle's own fix message and the physics-sandbox precedent the same morning, `scheduled` with the watch job's configured prompt as prompt file `prompt-scheduled.txt` is the honest origin; dry-run then passed clean and the server's transcripts_run_record check PASSED)
+- Server status: stage **scored**, outcome not decided yet — ALL server checks PASS (account_wallet, competition_open, quota, form, entry_signature, repo_owner, repo_public, license_osi, repo_created_after_open, commit_in_repo, duplicate_snapshot, committed_secret, security_audit, repo_readme, repo_about, transcripts_*, thinking_in_window, thinking_committed, thinking_reproduces 97.2% (1466/1508 authored), thinking_turns 62, thinking_priced, thinking_revised, transcripts_run_record, thinking_own_work). Blind rounds: counts from round 1 of 4 (cutoff 01:00 WIB 30 Nov); no rank/score visible until round 1 is judged — check via `makefun rounds best-two-player-fighting-game-20261129-1200`.
+- Dev rating / ranking snapshot: _PENDING_ (blind rounds — no live rating; round-1 board readable after the 01:00 WIB 30 Nov cutoff)
 - Official result date: 2026-12-15T12:00:00Z (result_due)
 - Exactly ONE entry — do not resubmit.
