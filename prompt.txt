@@ -1,0 +1,4 @@
+Standing prompt (Edward, 20 Nov 2026): "make.fun kerjain klo ada yang baru pantau"
+Prompt-origin: handed-off (scheduled make.fun new-bounty watch run, re-dispatched after competition opening 2026-11-29T12:00:00Z).
+Competition: best-two-player-fighting-game-20261129-1200 — "Make the best two-player fighting game".
+Build session started after the opening (19:07 WIB 29 Nov 2026); all game source, main.ts, README and screenshots written in this recorded session.
