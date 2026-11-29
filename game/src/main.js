@@ -3,7 +3,7 @@
 import { makeRng } from './rng.js';
 import { installInput, keys, pressed, mouse, endFrameInput, moveDir, held, justPressed, P1, P2, EMPTY_INPUT } from './input.js';
 import { makeFighter, updateFighter, updateProjectiles, spawnSparks, GROUND_Y, ROUND_TIME, ATTACKS } from './fighters.js';
-import { drawBackground, drawFighter, drawProjectiles, drawParticles, drawHUD, drawTitle, drawOverlays, W, H } from './render.js';
+import { drawBackground, drawFighter, drawNameTags, drawProjectiles, drawParticles, drawHUD, drawTitle, drawOverlays, W, H } from './render.js';
 import { unlockAudio, setMuted, sfx } from './audio.js';
 import { runShot } from './shots.js';
 
@@ -290,6 +290,7 @@ function render() {
     drawTitle(ctx, game, game.t);
   } else {
     for (const f of game.fighters) drawFighter(ctx, f, game.t);
+    drawNameTags(ctx, game.fighters);
     drawProjectiles(ctx, game.projectiles, game.t);
     drawParticles(ctx, game.particles);
     drawHUD(ctx, game);

@@ -66,6 +66,8 @@ export function runShot(game, name, api) {
 
   if (name === 'special') {
     // Both fighters start charged and loose their specials together.
+    // Timer reads 57 so the set reads as one round after the fight shot (58).
+    game.timer = 57;
     game.fighters[0].meter = 100;
     game.fighters[1].meter = 100;
     game.fighters[0].hp = 88;
@@ -87,6 +89,8 @@ export function runShot(game, name, api) {
 
   if (name === 'ko') {
     // MIST hangs on 9 HP; MAGMA's kick finishes the round.
+    // Timer reads 54 so the set reads as one round (58 → 57 → 54).
+    game.timer = 54;
     game.fighters[1].hp = 9;
     game.fighters[1].ghostHp = 9;
     game.fighters[0].hp = 64;

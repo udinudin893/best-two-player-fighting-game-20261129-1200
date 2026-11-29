@@ -4,6 +4,9 @@ import { GROUND_Y } from './fighters.js';
 
 export const W = 1280;
 export const H = 720;
+// Fighters are drawn 35% larger than their collision boxes so the action
+// reads at a glance; attack ranges in fighters.js match the scaled reach.
+const FIGHTER_SCALE = 1.35;
 
 const FONT = (px, weight = 900) => `${weight} ${px}px "Arial Black", "DejaVu Sans", sans-serif`;
 const BODY_FONT = (px) => `700 ${px}px "DejaVu Sans", sans-serif`;
@@ -206,21 +209,21 @@ export function drawFighter(ctx, f, t) {
   const bob = f.state === 'idle' ? Math.sin(t * 0.12 + f.x * 0.01) * 2 : 0;
   const flash = f.flashT > 0;
 
+  // Shadow.
   ctx.save();
   ctx.globalAlpha = 0.35;
   ctx.fillStyle = '#000';
   ctx.beginPath();
-  ctx.ellipse(f.x, GROUND_Y + 8, 52, 9, 0, 0, Math.PI * 2);
+  ctx.ellipse(f.x, GROUND_Y + 8, 68, 10, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
   ctx.save();
   ctx.translate(f.x, f.y + bob);
+  ctx.scale(f.facing * FIGHTER_SCALE, FIGHTER_SCALE);
   if (f.state === 'ko') {
-    ctx.translate(0, -14);
-    ctx.rotate(f.facing * -Math.PI / 2 * 0.94);
-  } else {
-    ctx.scale(f.facing, 1);
+    ctx.translate(0, -10);
+    ctx.rotate(-Math.PI / 2 * 0.94);
   }
   if (flash) ctx.globalAlpha = 0.55;
 
@@ -380,19 +383,26 @@ export function drawFighter(ctx, f, t) {
     // (legs already spread; nothing extra)
   }
   ctx.restore();
+}
 
-  // Name tag under the fighter.
-  ctx.save();
-  ctx.font = BODY_FONT(13);
-  ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(0,0,0,0.45)';
-  const label = `${f.name} · ${f.id === 'magma' ? 'P1' : 'P2'}`;
-  const tw = ctx.measureText(label).width;
-  roundRect(ctx, f.x - tw / 2 - 8, GROUND_Y + 26, tw + 16, 20, 10);
-  ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.fillText(label, f.x, GROUND_Y + 41);
-  ctx.restore();
+// Name tags under the fighters. When the fighters are clinched the tags
+// stack vertically instead of printing on top of each other.
+export function drawNameTags(ctx, fighters) {
+  const close = Math.abs(fighters[0].x - fighters[1].x) < 150;
+  fighters.forEach((f, i) => {
+    const label = `${f.name} · ${f.id === 'magma' ? 'P1' : 'P2'}`;
+    const ty = GROUND_Y + 26 + (close && i === 1 ? 28 : 0);
+    ctx.save();
+    ctx.font = BODY_FONT(13);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    const tw = ctx.measureText(label).width;
+    roundRect(ctx, f.x - tw / 2 - 8, ty, tw + 16, 20, 10);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label, f.x, ty + 15);
+    ctx.restore();
+  });
 }
 
 // ---------- projectiles & particles ----------
@@ -592,8 +602,8 @@ export function drawHUD(ctx, game) {
   ctx.fillRect(1242, 18, 4, 16);
   ctx.fillRect(1250, 18, 4, 16);
   // Controls hint.
-  ctx.font = BODY_FONT(12);
-  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.font = BODY_FONT(13);
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
   ctx.textAlign = 'left';
   ctx.fillText('P1  A/D move · W jump · S block · F punch · G kick · H fireball', 56, 706);
   ctx.textAlign = 'right';
@@ -623,6 +633,7 @@ export function drawTitle(ctx, game, t) {
   ctx.fillRect(0, 0, W, H);
   // Fighters stand clear of the controls card, in front of the dim layer.
   for (const f of game.fighters) drawFighter(ctx, f, t);
+  drawNameTags(ctx, game.fighters);
   ctx.save();
   ctx.textAlign = 'center';
   ctx.shadowColor = '#ff5a1f';

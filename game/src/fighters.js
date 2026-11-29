@@ -10,8 +10,8 @@ export const STAGE_RIGHT = 1210;
 export const ROUND_TIME = 60;
 
 export const ATTACKS = {
-  punch:   { startup: 5,  active: 4, recover: 9,  range: 82,  dmg: 6,  meter: 9,  knock: 5,  hitstun: 13, height: 150 },
-  kick:    { startup: 9,  active: 5, recover: 13, range: 108, dmg: 9,  meter: 12, knock: 8,  hitstun: 18, height: 150 },
+  punch:   { startup: 5,  active: 4, recover: 9,  range: 100, dmg: 6,  meter: 9,  knock: 5,  hitstun: 13, height: 150 },
+  kick:    { startup: 9,  active: 5, recover: 13, range: 125, dmg: 9,  meter: 12, knock: 8,  hitstun: 18, height: 150 },
   special: { startup: 13, active: 1, recover: 16, range: 0,   dmg: 12, meter: 0,  knock: 10, hitstun: 20, height: 150, cost: 50 },
 };
 
@@ -116,7 +116,7 @@ function spawnProjectile(projectiles, f) {
   projectiles.push({
     owner: f.id, kind: f.id,
     x: f.x + f.facing * 55, y: f.y - 128,
-    vx: f.facing * 8.5, vy: 0, dmg: defn.dmg, r: 16,
+    vx: f.facing * 8.5, vy: 0, dmg: defn.dmg, r: 20,
     life: 120,
   });
 }
@@ -200,8 +200,8 @@ export function updateFighter(f, foe, input, projectiles, particles, events) {
   // Stage bounds + body push-apart.
   f.x = Math.max(STAGE_LEFT, Math.min(STAGE_RIGHT, f.x));
   const gap = foe.x - f.x;
-  if (Math.abs(gap) < 52 && Math.abs(f.y - foe.y) < 100) {
-    const push = (52 - Math.abs(gap)) / 2;
+  if (Math.abs(gap) < 64 && Math.abs(f.y - foe.y) < 100) {
+    const push = (64 - Math.abs(gap)) / 2;
     const dir = gap >= 0 ? 1 : -1;
     f.x -= dir * push;
     foe.x += dir * push;
